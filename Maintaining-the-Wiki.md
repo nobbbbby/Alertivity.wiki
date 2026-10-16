@@ -4,7 +4,23 @@
 
 The main repository’s `wiki/` directory holds the reviewed Markdown sources. GitHub stores published wiki pages in a **separate Git repository**, `https://github.com/nobbbbby/Alertivity.wiki.git`. Editing this directory alone does not publish anything. Keep internal development notes in the ignored `docs/` directory out of the public wiki.
 
-The initial pages were checked against source commit `93fdea7` on October 16, 2026. They describe the current source implementation, including changes that may not be in the installed Store release. When preparing a release, recheck that distinction and update it with a verified release version rather than assuming source and Store behavior match.
+The initial pages were checked against source commit `93fdea7` on October 16, 2026. Home records the documentation scope. Recheck it against a verified Store version when preparing a release.
+
+## Keep each explanation in one place
+
+| Topic | Owning page |
+| --- | --- |
+| Documentation scope and entry points | Home |
+| Build availability and first launch | Getting Started |
+| Measurement definitions, system defaults, auto-switch rules | Metrics and Status |
+| Configuration paths, allowed values, process limits, duration choices | Settings |
+| Alert timing and permissions | Notifications and Permissions |
+| Process qualification and actions | Process Insights |
+| Symptom-led checks and reporting | Troubleshooting |
+| Design rationale and trade-offs | Design Decisions |
+| Build/test workflow and code ownership | Developer Guide |
+
+Link to the owning section instead of copying its explanation. Keep enough context at the point of action to avoid forcing readers to navigate for a basic instruction. Separate observed behavior, documented intent, and proposed improvements; design interpretation is not evidence of user research.
 
 ## Review an update
 
@@ -40,7 +56,7 @@ Review any existing remote pages before replacing matching names. The copy prese
 git -C "$wiki_checkout" add -- \
   Home.md Getting-Started.md Metrics-and-Status.md Settings.md \
   Notifications-and-Permissions.md Process-Insights.md Troubleshooting.md \
-  Developer-Guide.md Maintaining-the-Wiki.md _Sidebar.md _Footer.md
+  Developer-Guide.md Design-Decisions.md Maintaining-the-Wiki.md _Sidebar.md _Footer.md
 git -C "$wiki_checkout" diff --cached --check
 git -C "$wiki_checkout" diff --cached
 git -C "$wiki_checkout" commit -m 'docs(wiki): Add Alertivity guides (AL-76)'

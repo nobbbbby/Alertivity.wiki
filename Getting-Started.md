@@ -10,7 +10,7 @@
 | High-activity process list and process notifications | Unavailable | Yes, when process sampling is available |
 | Process detection thresholds, ignore rules, and process actions | Unavailable | Yes, when process sampling is available |
 
-The current app targets require **macOS 14 (Sonoma) or later**. Store releases may have different requirements and features from the source checkout.
+The current app targets require **macOS 14 (Sonoma) or later**.
 
 For the distributed app, use [Alertivity on the Mac App Store](https://apps.apple.com/app/alertivity/id6756399719). For process features, follow the [source build instructions](https://github.com/nobbbbby/Alertivity/wiki/Developer-Guide).
 
@@ -25,7 +25,7 @@ Reopen the guide through **Help → Getting Started…**. Replaying it preserves
 
 ## Everyday use
 
-Open the menu bar indicator to read the system summary and individual metrics. Open **Settings** to choose a default indicator, configure notifications, and adjust thresholds. Preferences are saved locally; valid system threshold edits apply immediately.
+Open the menu bar indicator to inspect activity. Follow the [Settings paths](https://github.com/nobbbbby/Alertivity/wiki/Settings) when you want to change its behavior. Preferences are saved locally.
 
 The interface supports English, German, French, Japanese, and Simplified Chinese.
 

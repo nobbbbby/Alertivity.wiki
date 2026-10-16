@@ -1,33 +1,27 @@
 # Troubleshooting
 
-## The menu bar indicator is missing
+Start with the symptom below. Configuration paths live in Settings; measurement and timing details stay on their respective guide pages.
 
-Reopen Alertivity, open Settings, enable the menu bar indicator, and disable the option that shows it only during high activity. That option requires Critical status. A hidden Dock icon does not mean the app has quit.
-
-## I receive no notifications
-
-Check both Alertivity’s notification toggle and macOS authorization under System Settings → Notifications → Alertivity. Check Focus and notification delivery options. Allow the selected metric to remain Critical for the configured duration; the default is 60 seconds. A change in selected Critical trigger restarts that timer. A previous notification blocks further submissions for ten minutes within the app session.
+| Symptom | What to check next |
+| --- | --- |
+| Menu bar indicator is missing | Reopen Alertivity. In [Menu bar settings](https://github.com/nobbbbby/Alertivity/wiki/Settings#menu-bar), enable Show indicator and disable Only show on high activity. A hidden Dock icon does not mean the app has quit. |
+| No notifications | Follow the [notification setup paths](https://github.com/nobbbbby/Alertivity/wiki/Settings#notifications), check Focus, then compare the condition with [alert eligibility](https://github.com/nobbbbby/Alertivity/wiki/Notifications-and-Permissions#when-an-alert-is-eligible). |
+| Detection or processes are missing | See [checks below](https://github.com/nobbbbby/Alertivity/wiki/Troubleshooting#detection-or-processes-are-missing). |
+| Readings differ from Activity Monitor | Compare intervals and units using [reading limitations](https://github.com/nobbbbby/Alertivity/wiki/Metrics-and-Status#reading-limitations). |
+| Activity Monitor opens without finding a process | See [permission checks below](https://github.com/nobbbbby/Alertivity/wiki/Troubleshooting#activity-monitor-opens-without-finding-the-process). |
+| Launch at login fails | Follow the [General settings paths](https://github.com/nobbbbby/Alertivity/wiki/Settings#general). If registration fails, Alertivity refreshes its toggle to the system state. |
+| Welcome guide or settings differ | Compare the installed build with the [documentation baseline](https://github.com/nobbbbby/Alertivity/wiki/Home). Reopen onboarding using the [first-launch instructions](https://github.com/nobbbbby/Alertivity/wiki/Getting-Started#first-launch). |
 
 ## Detection or processes are missing
 
-The App Store target does not support process sampling. For a non-sandboxed source build, wait for sustained CPU or memory activity above the Detection limits, check ignored executable paths, and inspect logs if sampling fails. System thresholds are separate from process limits. Granting Accessibility permission does not add process features to the sandboxed build.
-
-## Readings differ from Activity Monitor
-
-Compare the same interval and units. Memory percentage is not Memory Pressure; network totals exclude several virtual interfaces; disk is combined throughput rather than capacity. Initial rate measurements need successive samples, and some sampling failures or zero disk readings retain prior values. See [Metrics and status](https://github.com/nobbbbby/Alertivity/wiki/Metrics-and-Status).
+Confirm the [build variant](https://github.com/nobbbbby/Alertivity/wiki/Getting-Started#choose-a-build), inspect the [process detection settings](https://github.com/nobbbbby/Alertivity/wiki/Settings#process-detection-and-whitelist), and allow sustained activity to qualify. Check whether disk is the selected trigger, which hides the process section. Inspect logs if process sampling fails. Accessibility approval does not unlock process sampling in the sandboxed target.
 
 ## Activity Monitor opens without finding the process
 
-Check System Settings → Privacy & Security → Accessibility and Automation for the source build and System Events. Retry after granting any requested access. You can search manually in Activity Monitor if UI automation fails or the process has already exited.
-
-## Launch at login does not work
-
-Check the General tab in Alertivity and System Settings → General → Login Items. macOS may need approval. If registration fails, the app refreshes the toggle to reflect the system state.
-
-## The welcome guide or a setting is different
-
-This documentation follows the current source checkout. An installed Store version can lag behind it. The current guide can be reopened through Help → Getting Started…; skipping it does not reset preferences.
+Open **Apple menu → System Settings → Privacy & Security → Accessibility**, and separately **Privacy & Security → Automation**, to review any requested access for the source build and System Events. Retry after granting the relevant approval. Section names can vary by macOS version. Search manually in Activity Monitor if UI automation fails or the sampled process has exited.
 
 ## Report a problem
 
-Use the [repository issue tracker](https://github.com/nobbbbby/Alertivity/issues). Include the app version/build variant, macOS version, steps, expected and observed behavior, relevant settings, and whether it reproduces. For a source build, include the commit ID. Console.app can filter Alertivity logs by subsystem `com.Nobby.Alertivity` (sandboxed) or `com.Nobby.Alertivity.standalone` (source build), and categories `lifecycle`, `metrics`, `notifications`, or `reviews`. Review logs and screenshots before sharing them; remove private process paths and unrelated personal information.
+Use the [repository issue tracker](https://github.com/nobbbbby/Alertivity/issues). Include the app version/build variant, macOS version, reproduction steps, expected and observed behavior, relevant settings, and a source commit ID when applicable.
+
+In Console.app, filter by subsystem `com.Nobby.Alertivity` (sandboxed) or `com.Nobby.Alertivity.standalone` (source build), with categories `lifecycle`, `metrics`, `notifications`, or `reviews`. Review logs and screenshots before sharing; remove private process paths and unrelated personal information.

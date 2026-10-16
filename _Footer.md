@@ -1,1 +1,1 @@
-Documentation follows the current source checkout; the installed Store release may differ. [Home](https://github.com/nobbbbby/Alertivity/wiki/Home) · [Report an issue](https://github.com/nobbbbby/Alertivity/issues) · [Maintain these pages](https://github.com/nobbbbby/Alertivity/wiki/Maintaining-the-Wiki)
+[Documentation scope](https://github.com/nobbbbby/Alertivity/wiki/Home) · [Report an issue](https://github.com/nobbbbby/Alertivity/issues) · [Maintain these pages](https://github.com/nobbbbby/Alertivity/wiki/Maintaining-the-Wiki)

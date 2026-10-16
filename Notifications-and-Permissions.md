@@ -2,22 +2,25 @@
 
 ## Enable alerts
 
-Choose notification setup in the welcome guide or open **Settings → Notifications**. Allow notifications when macOS asks and enable Alertivity’s notification toggle. Denying permission does not stop monitoring.
+Use the [notification configuration paths](https://github.com/nobbbbby/Alertivity/wiki/Settings#notifications) to enable Alertivity’s toggle and macOS delivery. When authorization has not been requested, choose **Set Up Notifications…** in the app, then respond to the macOS authorization prompt. Denying permission leaves monitoring available.
 
-If permission was denied, open **System Settings → Notifications → Alertivity** and enable the desired delivery options. Alertivity refreshes authorization when it becomes active again. The app can open System Settings, with guidance to the relevant section, rather than relying on a private settings URL.
+After a denial, change authorization in macOS System Settings. Alertivity refreshes it when the app becomes active again. Focus and macOS delivery options can affect what you see or hear after a notification is submitted.
 
 ## When an alert is eligible
 
-A system metric must remain Critical for the configured sustained-activity duration (60 seconds by default). If multiple metrics are Critical, the selected trigger follows CPU → memory → disk → network priority. The duration restarts when that selected trigger changes or no eligible Critical reading remains.
+A system metric must remain Critical for the selected High activity duration. The timer restarts when the selected Critical trigger changes or no eligible Critical reading remains. Selection follows the [metric priority](https://github.com/nobbbbby/Alertivity/wiki/Metrics-and-Status).
 
-In a source build, a process can also qualify after sustained CPU or memory activity above its detection limits. Process details and actions are available only when process sampling is available. App Store builds use system alerts.
+When available, sustained [process activity](https://github.com/nobbbbby/Alertivity/wiki/Process-Insights#find-sustained-activity) can also qualify. Both kinds of notification share a **ten-minute throttle within a running app session**. A qualifying condition during that interval does not generate an immediate second submission. Sampling cadence also affects timing; this is not an exact countdown.
 
-Notifications share a ten-minute throttle within a running app session. A new qualifying condition can therefore wait behind a previous notification. Sampling cadence also affects timing; this is not an exact countdown. macOS notification settings and Focus can affect what you see or hear after a notification is submitted.
+The duration choices and default are listed once in [Settings](https://github.com/nobbbbby/Alertivity/wiki/Settings#notifications). The rationale for these attention limits is in [Design decisions](https://github.com/nobbbbby/Alertivity/wiki/Design-Decisions#spend-attention-carefully).
 
-## Other permissions
+## Permissions by task
 
-Monitoring runs locally. Notification permission is optional. Launch at login may require approval in macOS Login Items. In a source build, revealing a process in Activity Monitor uses System Events and may prompt for Automation or Accessibility access. Grant access for the action you intend to use, then retry it. These permissions do not unlock App Store process monitoring.
+| Task | Permission or approval |
+| --- | --- |
+| Display local system readings | Notification authorization is not required. |
+| Deliver alerts | macOS notification authorization, in addition to the app toggle. |
+| Start at login | macOS may require Login Items approval; follow the [General settings paths](https://github.com/nobbbbby/Alertivity/wiki/Settings#general). |
+| Reveal a process in Activity Monitor | System Events may require Automation or Accessibility approval; follow [process action troubleshooting](https://github.com/nobbbbby/Alertivity/wiki/Troubleshooting#activity-monitor-opens-without-finding-the-process). |
 
-Process notifications can contain a process name and resource usage. Review macOS notification preview settings if that information should not appear on the lock screen.
-
-See [Troubleshooting](https://github.com/nobbbbby/Alertivity/wiki/Troubleshooting) for missing alerts and process actions.
+Process notifications can include an executable’s name and resource usage. Review macOS notification preview settings if that information should not appear on the lock screen.

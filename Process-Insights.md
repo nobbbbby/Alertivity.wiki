@@ -1,19 +1,21 @@
 # Process insights
 
-Process features require the **non-sandboxed source build** and successful process sampling. The App Store build monitors system activity and does not expose process detection or actions.
+Use the non-sandboxed build for process investigation; compare availability in [Getting started](https://github.com/nobbbbby/Alertivity/wiki/Getting-Started#choose-a-build).
 
 ## Find sustained activity
 
-Open the menu bar to see qualifying high-activity processes. The default limits are CPU at least 80% or memory at least 25%, sustained for 60 seconds. The list is limited to twelve processes. A brief spike, a process below the thresholds, or a newly launched process may not appear yet. CPU and memory drive detection; this is not a per-process network or disk activity list.
+Open the menu bar to see processes that qualify through sustained CPU or memory activity. Detection limits and duration are configured through the [Settings paths](https://github.com/nobbbbby/Alertivity/wiki/Settings#process-detection-and-whitelist). A brief spike or newly launched process may not qualify yet. Changing detection limits, duration, or ignore rules restarts accumulated process timing.
 
-Adjust the CPU and memory limits under **Settings → Detection**, and the duration under **Settings → Notifications**. Changing detection settings or ignore rules clears accumulated process detection timing, so qualifying activity must build up again.
+The list contains at most twelve candidates. It does not measure per-process network or disk activity, and the current menu hides the process section when disk is the selected system trigger. If the section is empty, check [Troubleshooting](https://github.com/nobbbbby/Alertivity/wiki/Troubleshooting#detection-or-processes-are-missing).
 
 ## Actions
 
-- **Show in Activity Monitor** opens Activity Monitor and attempts to search for the process. macOS may require Automation or Accessibility permission for System Events.
-- **Add to Whitelist** saves the normalized executable path as an ignore rule. Future processes with that same path are excluded until the rule is removed from Settings → Detection. Ignore rules do not lower system metrics or suppress system Critical alerts.
-- **Force Quit Process** attempts to terminate the process. The implementation sends `SIGTERM` first and attempts `SIGKILL` if that call fails; it does not wait and escalate based on whether the app exits. Save work and identify the process before using it, because termination can lose unsaved data.
+| Action | Behavior and limits |
+| --- | --- |
+| Show in Activity Monitor | Opens Activity Monitor and attempts to search for the process. macOS can require approval for System Events. |
+| Add to Whitelist | Saves the normalized executable path, excluding future matching processes from detection. Its resource usage still counts in system readings. Use the [whitelist settings](https://github.com/nobbbbby/Alertivity/wiki/Settings#process-detection-and-whitelist) to remove a rule. |
+| Force Quit Process | Attempts termination. Save work and identify the process first; unsaved data can be lost. |
 
-macOS can refuse termination for a process you do not control. If an action has no effect, use Activity Monitor to inspect the current process and check permissions. The displayed process may have exited since it was sampled.
+The termination implementation sends `SIGTERM` first, then attempts `SIGKILL` only if that call fails. It does not wait and escalate based on whether the process exits. macOS can refuse termination, and the displayed process may have exited since sampling. If an action has no effect, inspect the current process in Activity Monitor.
 
-See [Troubleshooting](https://github.com/nobbbbby/Alertivity/wiki/Troubleshooting).
+Keeping system readings independent of process exclusions is intentional in the current behavior; [Design decisions](https://github.com/nobbbbby/Alertivity/wiki/Design-Decisions#separate-system-health-from-process-investigation) explains the trade-off.
