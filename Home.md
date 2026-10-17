@@ -1,26 +1,23 @@
-# Alertivity wiki
+# Alertivity
 
-Alertivity keeps your Mac’s CPU, memory, disk, and network activity visible in the menu bar. Open its menu to see what is busy and adjust when it should alert you.
+Documentation for Alertivity, the macOS menu bar activity monitor.
 
-This wiki describes the current source checkout. Features such as the welcome guide and editable system thresholds may differ from the version currently distributed through the Mac App Store. Check the installed version before comparing behavior.
+## Using Alertivity
 
-## Start here
+- [Getting started](https://github.com/nobbbbby/Alertivity/wiki/Getting-Started)
+- [Settings](https://github.com/nobbbbby/Alertivity/wiki/Settings)
+- [Metrics and status](https://github.com/nobbbbby/Alertivity/wiki/Metrics-and-Status)
+- [Notifications and permissions](https://github.com/nobbbbby/Alertivity/wiki/Notifications-and-Permissions)
+- [Process insights](https://github.com/nobbbbby/Alertivity/wiki/Process-Insights)
+- [Troubleshooting](https://github.com/nobbbbby/Alertivity/wiki/Troubleshooting)
+- [Privacy Policy](https://github.com/nobbbbby/Alertivity/wiki/Privacy-Policy)
 
-- [Getting started](https://github.com/nobbbbby/Alertivity/wiki/Getting-Started): choose a build, install, and take the optional welcome tour.
-- [Metrics and status](https://github.com/nobbbbby/Alertivity/wiki/Metrics-and-Status): understand Normal, Elevated, and Critical readings.
-- [Settings](https://github.com/nobbbbby/Alertivity/wiki/Settings): customize the indicator, thresholds, and login behavior.
-- [Notifications and permissions](https://github.com/nobbbbby/Alertivity/wiki/Notifications-and-Permissions): enable alerts and understand their timing.
-- [Process insights](https://github.com/nobbbbby/Alertivity/wiki/Process-Insights): investigate sustained activity in a source build.
-- [Troubleshooting](https://github.com/nobbbbby/Alertivity/wiki/Troubleshooting): resolve missing indicators, alerts, and process actions.
+These pages describe the source version. Some features, including the welcome guide and editable system thresholds, may not yet be in the Mac App Store release.
 
-[Privacy Policy](https://github.com/nobbbbby/Alertivity/wiki/Privacy-Policy) describes local data use, storage, permissions, and external services.
+## Development
 
-## Understand the design
+- [Developer guide](https://github.com/nobbbbby/Alertivity/wiki/Developer-Guide)
+- [Design decisions](https://github.com/nobbbbby/Alertivity/wiki/Design-Decisions)
+- [Editing the wiki](https://github.com/nobbbbby/Alertivity/wiki/Maintaining-the-Wiki)
 
-[Design decisions](https://github.com/nobbbbby/Alertivity/wiki/Design-Decisions) explains the reasoning and trade-offs behind status, alerts, setup, and customization.
-
-## Contribute
-
-- [Developer guide](https://github.com/nobbbbby/Alertivity/wiki/Developer-Guide): build, test, and find the code that owns each behavior.
-- [Maintaining the wiki](https://github.com/nobbbbby/Alertivity/wiki/Maintaining-the-Wiki): review and publish documentation updates.
-- [Source repository](https://github.com/nobbbbby/Alertivity) · [Report an issue](https://github.com/nobbbbby/Alertivity/issues)
+[Source code](https://github.com/nobbbbby/Alertivity) · [Report a bug](https://github.com/nobbbbby/Alertivity/issues)

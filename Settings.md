@@ -1,63 +1,63 @@
 # Settings
 
-Open **Alertivity’s menu bar indicator → Open Settings…**. The paths below start from that Settings window and use the English interface labels. Select the named tab, then find the control shown at the end of the path.
+Open **Alertivity’s menu bar indicator → Open Settings…**. Paths below use the app’s English labels.
 
 ## General
 
-| What you want to configure | Path | What to do |
+| Setting | Path | Notes |
 | --- | --- | --- |
-| Dock visibility | Settings → General → Hide app icon in Dock | Enable to hide the Dock icon; disable to show it. |
-| Automatic startup | Settings → General → Launch at login | Enable to start Alertivity when you log in. |
+| Dock visibility | Settings → General → Hide app icon in Dock | Hides the Dock icon while monitoring continues. |
+| Automatic startup | Settings → General → Launch at login | Starts Alertivity when you log in. |
 
 If macOS requires login-item approval, open **Apple menu → System Settings → General → Login Items** and approve Alertivity. macOS section names can vary by version.
 
 ## Menu bar
 
-| What you want to configure | Path | What to do |
+| Setting | Path | Notes |
 | --- | --- | --- |
-| Indicator visibility | Settings → Menu Bar → Show indicator | Enable to show the menu bar indicator. |
+| Indicator visibility | Settings → Menu Bar → Show indicator | Turning this off hides the indicator even during Critical activity. |
 | Default reading | Settings → Menu Bar → Default icon type | Choose Status, CPU, memory, disk, or network. |
-| Automatic metric selection | Settings → Menu Bar → Auto switch to busiest metric | Enable to follow a Critical metric; otherwise the selected default is used. |
-| Show only during Critical activity | Settings → Menu Bar → Only show on high activity | Enable to hide the indicator unless overall status is Critical. Elevated activity does not make it visible. |
-| Metric symbols | Settings → Menu Bar → Show metric icon | Choose whether a symbol accompanies the metric value. With auto switch enabled, symbols stay on and this control cannot be edited. |
+| Automatic metric selection | Settings → Menu Bar → Auto switch to busiest metric | Follows a Critical metric, then returns to the default. |
+| Show only during Critical activity | Settings → Menu Bar → Only show on high activity | Hides the indicator at Normal and Elevated status. |
+| Metric symbols | Settings → Menu Bar → Show metric icon | Shows a symbol beside the value. Auto switch keeps this on and disables editing. |
 
-If the indicator is hidden, reopen Alertivity to access Settings. For automatic selection rules, see [Metrics and status](https://github.com/nobbbbby/Alertivity/wiki/Metrics-and-Status).
+If the indicator is hidden, reopen Alertivity to access Settings. Auto-switch timing is described in [Metrics and status](https://github.com/nobbbbby/Alertivity/wiki/Metrics-and-Status).
 
 ## System thresholds
 
 Open **Settings → Thresholds**, then edit the Elevated and Critical columns for the relevant row:
 
-| What you want to configure | Path | Allowed values |
+| Setting | Path | Allowed values |
 | --- | --- | --- |
 | System CPU severity | Settings → Thresholds → System CPU → Elevated / Critical | 1–100% |
 | System memory severity | Settings → Thresholds → System memory → Elevated / Critical | 1–100% of physical memory |
 | Disk activity severity | Settings → Thresholds → Disk throughput → Elevated / Critical | 0.1–100,000 MB/s, combined reads and writes |
 | Network activity severity | Settings → Thresholds → Network throughput → Elevated / Critical | 0.1–100,000 MB/s, combined receives and sends |
-| Restore system threshold defaults | Settings → Thresholds → Reset to Defaults | Select the button to reset all four metrics. |
+| Restore system threshold defaults | Settings → Thresholds → Reset to Defaults | Resets all four metrics. |
 
 These controls are available in both targets. Elevated must be strictly below Critical. Valid edits apply immediately; invalid edits show an explanation and preserve the last valid configuration.
 
-Lower thresholds flag more activity; higher thresholds flag less. See [Metrics and status](https://github.com/nobbbbby/Alertivity/wiki/Metrics-and-Status) for system defaults and [Design decisions](https://github.com/nobbbbby/Alertivity/wiki/Design-Decisions#let-users-adapt-sensitivity-without-accepting-invalid-states) for the validation rationale.
+Default values are listed in [Metrics and status](https://github.com/nobbbbby/Alertivity/wiki/Metrics-and-Status).
 
 ## Notifications
 
-| What you want to configure | Path | What to do |
+| Setting | Path | Notes |
 | --- | --- | --- |
-| App notification toggle | Settings → Notifications → Enable system notifications | Enable alerts in Alertivity. macOS must also allow notifications. |
+| App notification toggle | Settings → Notifications → Enable system notifications | Requires macOS notification permission as well. |
 | Sustained-activity duration | Settings → Notifications → High activity duration | Choose 30, 60, 120, 240, or 600 seconds; the default is 60 seconds. |
-| macOS notification delivery | Apple menu → System Settings → Notifications → Alertivity | Allow notifications and choose delivery options. This is a macOS setting, outside Alertivity’s Settings window. |
+| macOS notification delivery | Apple menu → System Settings → Notifications → Alertivity | macOS controls delivery, sounds, and previews here. |
 
-The duration also controls sustained process detection when available. See [Notifications and permissions](https://github.com/nobbbbby/Alertivity/wiki/Notifications-and-Permissions) for eligibility, permission, and delivery timing.
+The duration also controls sustained process detection when available. See [Notifications and permissions](https://github.com/nobbbbby/Alertivity/wiki/Notifications-and-Permissions) for alert timing.
 
 ## Process detection and whitelist
 
 These paths appear only when process sampling is available in the non-sandboxed build.
 
-| What you want to configure | Path | What to do |
+| Setting | Path | Notes |
 | --- | --- | --- |
 | Process CPU limit | Settings → Detection → CPU threshold | Enter 1–100%; the default is 80%. |
 | Process memory limit | Settings → Detection → Memory threshold | Enter 5–50% of physical memory; the default is 25%. |
 | Exclude an application or executable | Settings → Detection → Whitelist → Add | Choose an application or executable file, then confirm Add. |
 | Resume detection for an ignored process | Settings → Detection → Whitelist → the process’s minus button | Remove its saved executable-path rule. The button’s accessibility label is Remove ignored process. |
 
-See [Process insights](https://github.com/nobbbbby/Alertivity/wiki/Process-Insights) for qualification, ignore behavior, and process actions.
+See [Process insights](https://github.com/nobbbbby/Alertivity/wiki/Process-Insights) for how the list and actions work.

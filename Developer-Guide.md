@@ -2,7 +2,7 @@
 
 ## Build
 
-Use a current stable Xcode compatible with the project’s assets and host macOS. This checkout was inspected with Xcode 27.0; an older Xcode minimum has not been verified. See [Getting started](https://github.com/nobbbbby/Alertivity/wiki/Getting-Started#choose-a-build) for platform requirements and target differences.
+Use a current stable Xcode compatible with the project’s assets and host macOS. The documentation was checked with Xcode 27.0; older versions have not been verified. See [Getting started](https://github.com/nobbbbby/Alertivity/wiki/Getting-Started#choose-a-build) for platform requirements and target differences.
 
 ```sh
 git clone https://github.com/nobbbbby/Alertivity.git
@@ -21,7 +21,7 @@ xcodebuild \
   build
 ```
 
-## Validate
+## Tests
 
 Run the Swift Testing and UI suites with:
 
@@ -38,7 +38,7 @@ UI tests isolate app preferences and skip login registration. Onboarding coverag
 
 For layout review, open `Alertivity/OnboardingLayoutPreviews.swift` in Xcode Canvas. Its sample readings do not start monitoring or change preferences. Equal-width preview columns keep the center divider fixed as values change.
 
-## Find the owning code
+## Source files
 
 | Behavior | Files in `Alertivity/` |
 | --- | --- |
@@ -55,10 +55,10 @@ For layout review, open `Alertivity/OnboardingLayoutPreviews.swift` in Xcode Can
 | Review qualification and presentation | `ReviewRequestStore.swift`, `ReviewSettingsView.swift` |
 | Logging and translations | `AppLogger.swift`, `Localization.swift`, `Localizable.xcstrings` |
 
-## Preserve lifecycle behavior
+## Window and permission handling
 
-Onboarding stores `pending`, `completed`, or `skipped`. Closing a pending guide records `skipped`; replay never resets preferences. A transient replay request distinguishes user intent from automatic scene creation. Window restoration is disabled for the guide, and an unsolicited restored guide dismisses before activation. The launch check runs once per process because SwiftUI can recreate menu labels.
+Onboarding stores `pending`, `completed`, or `skipped`. Closing a pending guide records `skipped`; replay never resets preferences. An in-memory replay flag distinguishes a Help menu action from automatic scene creation. Window restoration is disabled for the guide, and an unsolicited restored guide dismisses before activation. The launch check runs once per process because SwiftUI can recreate menu labels.
 
 Notification requests are serialized and refresh authorization first. Permission UI refreshes on app activation after external changes. Settings opens through native SwiftUI APIs; login registration uses `SMAppService`. System Settings opens by application bundle identifier with navigation guidance, avoiding undocumented pane URLs.
 
-Use existing OSLog categories for significant transitions and failures, without sensitive process data. Keep tests focused on behavior and update the owning wiki page when behavior changes. See [Design decisions](https://github.com/nobbbbby/Alertivity/wiki/Design-Decisions) for the trade-offs these mechanisms support and [Maintaining the wiki](https://github.com/nobbbbby/Alertivity/wiki/Maintaining-the-Wiki) for publication.
+Use the existing OSLog categories for state changes and errors. Do not log sensitive process data. See [Design decisions](https://github.com/nobbbbby/Alertivity/wiki/Design-Decisions) and [Editing the wiki](https://github.com/nobbbbby/Alertivity/wiki/Maintaining-the-Wiki).
