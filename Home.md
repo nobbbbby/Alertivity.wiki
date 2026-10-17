@@ -12,7 +12,7 @@ Documentation for Alertivity, the macOS menu bar activity monitor.
 - [Troubleshooting](https://github.com/nobbbbby/Alertivity/wiki/Troubleshooting)
 - [Privacy Policy](https://github.com/nobbbbby/Alertivity/wiki/Privacy-Policy)
 
-These pages describe the source version. Some features, including the welcome guide and editable system thresholds, may not yet be in the Mac App Store release.
+These pages describe the source version. Some features, including the welcome guide, editable thresholds, and notification cooldown settings, may not yet be in the Mac App Store release.
 
 ## Development
 

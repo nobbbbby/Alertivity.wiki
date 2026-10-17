@@ -15,6 +15,12 @@ The overall status follows the highest severity among CPU, memory, disk, and net
 
 Values below Elevated are Normal. At a threshold, the higher status applies: CPU at 80% is Critical with the defaults. MB/s uses decimal megabytes (1 MB = 1,000,000 bytes), not megabits. Change these values under **Settings → Thresholds**; process detection has separate controls.
 
+## Menu summaries
+
+A summary such as “Alert thresholds reached: CPU 80% and Memory 70%” shows the configured thresholds reached by current activity. The live readings are in the metric rows below. “Reached” includes equality; thresholds flag activity and do not cap resource use.
+
+Each affected metric shows the Elevated or Critical threshold for its current severity, including custom values. Critical metrics appear first; CPU, memory, disk, then network break ties.
+
 ## Reading limitations
 
 Memory usage is calculated from physical memory minus free and inactive pages. It is not the same measurement as Activity Monitor’s Memory Pressure graph. Network totals exclude loopback and several virtual/tunnel interface types to avoid double counting; they are not a per-app traffic meter or a connection speed test. Disk activity is throughput, not remaining storage space.

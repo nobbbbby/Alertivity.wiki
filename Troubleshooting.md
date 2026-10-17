@@ -3,7 +3,7 @@
 | Problem | Check |
 | --- | --- |
 | Menu bar indicator is missing | Reopen Alertivity. In [Menu bar settings](https://github.com/nobbbbby/Alertivity/wiki/Settings#menu-bar), enable Show indicator and disable Only show on high activity. A hidden Dock icon does not mean the app has quit. |
-| No notifications | Follow the [notification setup paths](https://github.com/nobbbbby/Alertivity/wiki/Settings#notifications), check Focus, then check [when alerts are sent](https://github.com/nobbbbby/Alertivity/wiki/Notifications-and-Permissions#when-alerts-are-sent). |
+| No notifications | Follow the [notification setup paths](https://github.com/nobbbbby/Alertivity/wiki/Settings#notifications), check Focus and the selected Cooldown, then check [when alerts are sent](https://github.com/nobbbbby/Alertivity/wiki/Notifications-and-Permissions#when-alerts-are-sent). |
 | Detection or processes are missing | See [checks below](https://github.com/nobbbbby/Alertivity/wiki/Troubleshooting#detection-or-processes-are-missing). |
 | Readings differ from Activity Monitor | Compare intervals and units using [reading limitations](https://github.com/nobbbbby/Alertivity/wiki/Metrics-and-Status#reading-limitations). |
 | Activity Monitor opens without finding a process | See [permission checks below](https://github.com/nobbbbby/Alertivity/wiki/Troubleshooting#activity-monitor-opens-without-finding-the-process). |

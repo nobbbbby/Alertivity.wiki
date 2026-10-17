@@ -4,7 +4,7 @@
 
 Markdown sources are kept in the app repository’s `wiki/` directory. GitHub stores published wiki pages in a **separate Git repository**, `https://github.com/nobbbbby/Alertivity.wiki.git`. Editing this directory alone does not publish anything. Keep internal development notes in the ignored `docs/` directory out of the public wiki.
 
-The initial pages were checked against source commit `93fdea7` on October 16, 2026. Home notes the version covered. Recheck it against a verified Store version when preparing a release.
+These pages were checked against local main at `cf9f5f0` on October 17, 2026, including notification cooldown settings (AL-77) and alert-threshold summaries (AL-78). Home notes the version covered. Recheck it against a verified Store version when preparing a release.
 
 ## Page reference
 

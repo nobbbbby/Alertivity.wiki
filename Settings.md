@@ -44,6 +44,7 @@ Default values are listed in [Metrics and status](https://github.com/nobbbbby/Al
 | Setting | Path | Notes |
 | --- | --- | --- |
 | App notification toggle | Settings → Notifications → Enable system notifications | Requires macOS notification permission as well. |
+| Time between alerts | Settings → Notifications → Cooldown | Choose 1, 5, 10, 15, 30, or 60 minutes; the default is 10. Shared by system and process alerts. |
 | Sustained-activity duration | Settings → Notifications → High activity duration | Choose 30, 60, 120, 240, or 600 seconds; the default is 60 seconds. |
 | macOS notification delivery | Apple menu → System Settings → Notifications → Alertivity | macOS controls delivery, sounds, and previews here. |
 
