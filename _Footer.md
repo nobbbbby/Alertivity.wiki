@@ -1,1 +1,1 @@
-[Documentation scope](https://github.com/nobbbbby/Alertivity/wiki/Home) · [Report an issue](https://github.com/nobbbbby/Alertivity/issues) · [Maintain these pages](https://github.com/nobbbbby/Alertivity/wiki/Maintaining-the-Wiki)
+[Privacy Policy](https://github.com/nobbbbby/Alertivity/wiki/Privacy-Policy) · [Documentation scope](https://github.com/nobbbbby/Alertivity/wiki/Home) · [Report an issue](https://github.com/nobbbbby/Alertivity/issues) · [Maintain these pages](https://github.com/nobbbbby/Alertivity/wiki/Maintaining-the-Wiki)

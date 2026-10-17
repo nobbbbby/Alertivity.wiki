@@ -7,6 +7,7 @@
 - [Notifications and permissions](https://github.com/nobbbbby/Alertivity/wiki/Notifications-and-Permissions)
 - [Process insights](https://github.com/nobbbbby/Alertivity/wiki/Process-Insights)
 - [Troubleshooting](https://github.com/nobbbbby/Alertivity/wiki/Troubleshooting)
+- [Privacy Policy](https://github.com/nobbbbby/Alertivity/wiki/Privacy-Policy)
 - [Design decisions](https://github.com/nobbbbby/Alertivity/wiki/Design-Decisions)
 - [Developer guide](https://github.com/nobbbbby/Alertivity/wiki/Developer-Guide)
 - [Maintaining the wiki](https://github.com/nobbbbby/Alertivity/wiki/Maintaining-the-Wiki)

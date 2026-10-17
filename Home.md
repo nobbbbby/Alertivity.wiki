@@ -13,6 +13,8 @@ This wiki describes the current source checkout. Features such as the welcome gu
 - [Process insights](https://github.com/nobbbbby/Alertivity/wiki/Process-Insights): investigate sustained activity in a source build.
 - [Troubleshooting](https://github.com/nobbbbby/Alertivity/wiki/Troubleshooting): resolve missing indicators, alerts, and process actions.
 
+[Privacy Policy](https://github.com/nobbbbby/Alertivity/wiki/Privacy-Policy) describes local data use, storage, permissions, and external services.
+
 ## Understand the design
 
 [Design decisions](https://github.com/nobbbbby/Alertivity/wiki/Design-Decisions) explains the reasoning and trade-offs behind status, alerts, setup, and customization.

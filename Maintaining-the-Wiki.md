@@ -15,6 +15,7 @@ The initial pages were checked against source commit `93fdea7` on October 16, 20
 | Measurement definitions, system defaults, auto-switch rules | Metrics and Status |
 | Configuration paths, allowed values, process limits, duration choices | Settings |
 | Alert timing and permissions | Notifications and Permissions |
+| Data use, retention, external services, and privacy contact | Privacy Policy |
 | Process qualification and actions | Process Insights |
 | Symptom-led checks and reporting | Troubleshooting |
 | Design rationale and trade-offs | Design Decisions |
@@ -56,7 +57,8 @@ Review any existing remote pages before replacing matching names. The copy prese
 git -C "$wiki_checkout" add -- \
   Home.md Getting-Started.md Metrics-and-Status.md Settings.md \
   Notifications-and-Permissions.md Process-Insights.md Troubleshooting.md \
-  Developer-Guide.md Design-Decisions.md Maintaining-the-Wiki.md _Sidebar.md _Footer.md
+  Developer-Guide.md Design-Decisions.md Privacy-Policy.md \
+  Maintaining-the-Wiki.md _Sidebar.md _Footer.md
 git -C "$wiki_checkout" diff --cached --check
 git -C "$wiki_checkout" diff --cached
 git -C "$wiki_checkout" commit -m 'docs(wiki): Add Alertivity guides (AL-76)'
