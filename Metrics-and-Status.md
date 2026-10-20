@@ -13,7 +13,7 @@ The overall status follows the highest severity among CPU, memory, disk, and net
 | Disk | 30 MB/s | 120 MB/s | Combined read and write throughput |
 | Network | 5 MB/s | 20 MB/s | Combined receive and send throughput |
 
-Values below Elevated are Normal. At a threshold, the higher status applies: CPU at 80% is Critical with the defaults. MB/s uses decimal megabytes (1 MB = 1,000,000 bytes), not megabits. Change these values under **Settings → Thresholds**; process detection has separate controls.
+Values below Elevated are Normal. At a threshold, the higher status applies: CPU at 80% is Critical with the defaults. MB/s uses decimal megabytes (1 MB = 1,000,000 bytes), not megabits. Customize these values under **Settings → Thresholds** with Pro in the App Store build, or without a purchase in the open-source build; process detection has separate controls.
 
 ## Menu summaries
 
@@ -27,6 +27,6 @@ Memory usage is calculated from physical memory minus free and inactive pages. I
 
 If a system reading is unavailable, Alertivity may keep its last value. It also retains the previous disk reading when a sample reports zero. If a reading seems stuck, compare it with Activity Monitor.
 
-Auto switch chooses a **Critical** metric, using the priority above, after two consecutive matching samples. When none is Critical, it returns to the chosen default after the same sampling check. Selection uses severity and trigger priority, not the raw values.
+Auto switch chooses a **Critical** metric, using the order saved in **Settings → Menu Bar → Metric priority** (CPU, memory, disk, then network by default), after two consecutive matching samples. When none is Critical, it returns to the chosen default after the same sampling check. Selection uses severity and your metric priority, not the raw values. The custom order affects only Auto switch.
 
 See [Settings](https://github.com/nobbbbby/Alertivity/wiki/Settings) and [Notifications and permissions](https://github.com/nobbbbby/Alertivity/wiki/Notifications-and-Permissions).
